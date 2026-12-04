@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Order History</title>
+</head>
+<body>
+
+<h2>Lịch sử đơn hàng</h2>
+
+<form method="get" action="/orders">
+  <input type="hidden" name="userId" value="1"/>
+
+  <label>Trạng thái:</label>
+  <select name="status">
+    <option value="ALL">All</option>
+    <option value="PROCESSING">Processing</option>
+    <option value="DELIVERED">Delivered</option>
+    <option value="CANCELLED">Cancelled</option>
+  </select>
+
+  <button type="submit">Lọc</button>
+</form>
+
+<hr>
+
+<h3>Test nhanh</h3>
+
+<a href="/orders?userId=1">Tất cả</a> |
+<a href="/orders?userId=1&status=PROCESSING">Processing</a> |
+<a href="/orders?userId=1&status=DELIVERED">Delivered</a> |
+<a href="/orders?userId=1&status=CANCELLED">Cancelled</a>
+
+<br><br>
+
+Sắp xếp:
+<a href="/orders?userId=1&sortBy=createdAt&direction=desc">Mới nhất</a> |
+<a href="/orders?userId=1&sortBy=createdAt&direction=asc">Cũ nhất</a> |
+<a href="/orders?userId=1&sortBy=totalAmount&direction=desc">Giá cao</a> |
+<a href="/orders?userId=1&sortBy=totalAmount&direction=asc">Giá thấp</a>
+
+<hr>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Status</th>
+    <th>Total</th>
+    <th>Created</th>
+  </tr>
+
+  <tr th:each="o : ${orders}">
+    <td th:text="${o.id}"></td>
+    <td th:text="${o.status}"></td>
+    <td th:text="${o.totalAmount}"></td>
+    <td th:text="${o.createdAt}"></td>
+  </tr>
+</table>
+
+<hr>
+
+<div th:with="prev=${currentPage - 1}, next=${currentPage + 1}">
+
+  <a th:if="${currentPage > 0}"
+     th:href="@{/orders(userId=1, page=${prev}, status=${status})}">
+    Prev
+  </a>
+
+  <span th:text="${currentPage + 1}"></span> /
+  <span th:text="${totalPages}"></span>
+
+  <a th:if="${currentPage < totalPages - 1}"
+     th:href="@{/orders(userId=1, page=${next}, status=${status})}">
+    Next
+  </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+PHẦN 1: PHÂN TÍCH
+1. So sánh HQL và Native Query
+Native Query (SQL thuần):
+Viết trực tiếp theo bảng và cột trong database
+Ví dụ: SELECT * FROM medicines WHERE expiry_date < CURRENT_DATE
+Phụ thuộc chặt vào cấu trúc database
+
+HQL (Hibernate Query Language):
+Viết dựa trên Entity và thuộc tính trong Java
+Ví dụ: FROM Medicine WHERE expiryDate < :today
+Không phụ thuộc trực tiếp vào bảng/cột trong database
+
+2. Vì sao HQL an toàn hơn khi Database thay đổi?
+HQL hoạt động dựa trên:
+Tên class (Entity)
+Tên thuộc tính (field)
+
+→ Không phụ thuộc vào:
+Tên bảng
+Tên cột
+
+Khi database thay đổi (đổi tên bảng/cột):
+Chỉ cần cập nhật annotation (@Table, @Column)
+Không cần sửa lại các câu query
+Ngược lại, với Native Query:
+Phải sửa tất cả các câu SQL liên quan
+Dễ gây lỗi và khó bảo trì

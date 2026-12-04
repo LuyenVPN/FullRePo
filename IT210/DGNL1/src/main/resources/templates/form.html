@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h2 th:text="${artifact.id == null} ? 'Add Artifact' : 'Edit Artifact'"></h2>
+    <form th:action="@{/save}" th:object="${artifact}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div>
+            <label>Name</label>
+            <input type="text" th:field="*{name}">
+            <p class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+        </div>
+        <div>
+            <label>Origin</label>
+            <input type="text" th:field="*{origin}">
+            <p class="error" th:if="${#fields.hasErrors('origin')}" th:errors="*{origin}"></p>
+        </div>
+        <div>
+            <label>Date</label>
+            <input type="date" th:field="*{date}">
+            <p class="error" th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></p>
+        </div>
+        <button type="submit">save</button>
+        <button><a href="/">Cancel</a></button>
+    </form>
+</body>
+</html>

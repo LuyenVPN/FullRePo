@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bệnh Nhân Chờ Khám - Smart Healthcare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #00c853 0%, #1b5e20 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+            color: white !important;
+        }
+
+        .container-wrapper {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #00c853 0%, #1b5e20 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .patient-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border-left: 5px solid #00c853;
+            transition: all 0.3s ease;
+        }
+
+        .patient-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .patient-header {
+            background: linear-gradient(135deg, #00c85320 0%, #1b5e2020 100%);
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .patient-avatar {
+            width: 50px;
+            height: 50px;
+            background: #00c853;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .patient-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .patient-id {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .patient-time {
+            text-align: right;
+            font-size: 16px;
+            font-weight: 700;
+            color: #00c853;
+        }
+
+        .patient-body {
+            padding: 20px;
+        }
+
+        .patient-detail {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .detail-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 3px solid #00c853;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .patient-notes {
+            background: #fffbea;
+            border-left: 3px solid #ffc107;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .patient-notes strong {
+            color: #856404;
+        }
+
+        .patient-notes p {
+            color: #856404;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .patient-footer {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .btn-check-in {
+            background: #00c853;
+            color: white;
+        }
+
+        .btn-check-in:hover {
+            background: #00aa3e;
+        }
+
+        .btn-reschedule {
+            background: #ff9800;
+            color: white;
+        }
+
+        .btn-reschedule:hover {
+            background: #e68900;
+        }
+
+        .queue-info {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .queue-stat {
+            text-align: center;
+        }
+
+        .queue-stat i {
+            font-size: 32px;
+            color: #00c853;
+            margin-bottom: 10px;
+        }
+
+        .queue-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .queue-label {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-hospital"></i> Smart Healthcare
+        </a>
+        <a href="/doctor/dashboard" class="btn btn-light">← Quay Lại</a>
+    </div>
+</nav>
+
+<div class="container-wrapper">
+    <div class="page-header">
+        <h1><i class="fas fa-users"></i> Bệnh Nhân Chờ Khám</h1>
+        <p>Danh sách bệnh nhân xếp hàng chờ khám ngày hôm nay</p>
+    </div>
+
+    <!-- Queue Info -->
+    <div class="queue-info">
+        <div class="queue-stat">
+            <i class="fas fa-clock"></i>
+            <div class="queue-number">3</div>
+            <div class="queue-label">Đang Chờ</div>
+        </div>
+        <div class="queue-stat">
+            <i class="fas fa-check-circle"></i>
+            <div class="queue-number">7</div>
+            <div class="queue-label">Đã Khám</div>
+        </div>
+        <div class="queue-stat">
+            <i class="fas fa-history"></i>
+            <div class="queue-number">Hôm Nay</div>
+            <div class="queue-label">07/05/2026</div>
+        </div>
+    </div>
+
+    <!-- Patient List -->
+    <!-- Patient 1 -->
+    <div class="patient-card">
+        <div class="patient-header">
+            <div class="patient-info">
+                <div class="patient-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <div class="patient-name">Trần Thị Hoa</div>
+                    <div class="patient-id">Mã BN: BN-001 | Hẹn: 14:30</div>
+                </div>
+            </div>
+            <div class="patient-time">
+                <i class="fas fa-hourglass-start"></i> Thứ Tự: #1
+            </div>
+        </div>
+        <div class="patient-body">
+            <div class="patient-detail">
+                <div class="detail-item">
+                    <div class="detail-label">Tuổi</div>
+                    <div class="detail-value">35</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Giới Tính</div>
+                    <div class="detail-value">Nữ</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Số Điện Thoại</div>
+                    <div class="detail-value">0912345678</div>
+                </div>
+            </div>
+
+            <div class="patient-notes">
+                <strong><i class="fas fa-sticky-note"></i> Ghi Chú:</strong>
+                <p>Bệnh nhân mắc bệnh tim mạch, cần kiểm tra kỹ. Đã từng khám tại bệnh viện vào tháng trước.</p>
+            </div>
+
+            <div class="patient-footer">
+                <button class="btn-action btn-check-in" onclick="checkInPatient()">
+                    <i class="fas fa-check"></i> Gọi Vào Khám
+                </button>
+                <button class="btn-action btn-reschedule">
+                    <i class="fas fa-edit"></i> Dời Lịch
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient 2 -->
+    <div class="patient-card">
+        <div class="patient-header">
+            <div class="patient-info">
+                <div class="patient-avatar" style="background: #2196F3;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <div class="patient-name">Nguyễn Văn B</div>
+                    <div class="patient-id">Mã BN: BN-002 | Hẹn: 14:45</div>
+                </div>
+            </div>
+            <div class="patient-time">
+                <i class="fas fa-hourglass-start"></i> Thứ Tự: #2
+            </div>
+        </div>
+        <div class="patient-body">
+            <div class="patient-detail">
+                <div class="detail-item">
+                    <div class="detail-label">Tuổi</div>
+                    <div class="detail-value">28</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Giới Tính</div>
+                    <div class="detail-value">Nam</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Số Điện Thoại</div>
+                    <div class="detail-value">0987654321</div>
+                </div>
+            </div>
+
+            <div class="patient-notes">
+                <strong><i class="fas fa-sticky-note"></i> Ghi Chú:</strong>
+                <p>Sốt cao, ho kéo dài khoảng 1 tuần. Lần đầu tiên đến khám.</p>
+            </div>
+
+            <div class="patient-footer">
+                <button class="btn-action btn-check-in" onclick="checkInPatient()">
+                    <i class="fas fa-check"></i> Gọi Vào Khám
+                </button>
+                <button class="btn-action btn-reschedule">
+                    <i class="fas fa-edit"></i> Dời Lịch
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Patient 3 -->
+    <div class="patient-card">
+        <div class="patient-header">
+            <div class="patient-info">
+                <div class="patient-avatar" style="background: #ff9800;">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <div class="patient-name">Lê Thị C</div>
+                    <div class="patient-id">Mã BN: BN-003 | Hẹn: 15:00</div>
+                </div>
+            </div>
+            <div class="patient-time">
+                <i class="fas fa-hourglass-start"></i> Thứ Tự: #3
+            </div>
+        </div>
+        <div class="patient-body">
+            <div class="patient-detail">
+                <div class="detail-item">
+                    <div class="detail-label">Tuổi</div>
+                    <div class="detail-value">42</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Giới Tính</div>
+                    <div class="detail-value">Nữ</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Số Điện Thoại</div>
+                    <div class="detail-value">0911111111</div>
+                </div>
+            </div>
+
+            <div class="patient-notes">
+                <strong><i class="fas fa-sticky-note"></i> Ghi Chú:</strong>
+                <p>Đau đầu thường xuyên, cần kiểm tra huyết áp và một số xét nghiệm cơ bản.</p>
+            </div>
+
+            <div class="patient-footer">
+                <button class="btn-action btn-check-in" onclick="checkInPatient()">
+                    <i class="fas fa-check"></i> Gọi Vào Khám
+                </button>
+                <button class="btn-action btn-reschedule">
+                    <i class="fas fa-edit"></i> Dời Lịch
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function checkInPatient() {
+        alert('Gọi bệnh nhân vào khám thành công! Chuyển sang trang nhập kết quả khám.');
+    }
+</script>
+</body>
+</html>

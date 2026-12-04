@@ -1,0 +1,324 @@
+
+
+============================================================
+PROJECT: HOTEL MANAGEMENT & RESORT BOOKING SYSTEM
+=================================================
+
+Prompt 01
+
+Bạn là một Senior IT Consultant và System Analyst có hơn 10 năm kinh nghiệm thiết kế hệ thống doanh nghiệp.
+
+Tôi muốn xây dựng một hệ thống Hotel Management & Resort Booking System.
+
+Hãy phân tích nghiệp vụ và xác định:
+
+* Mục tiêu hệ thống
+* Phạm vi hệ thống
+* Các Actors
+* Các Module chính
+* Business Rules
+
+Chưa cần viết tài liệu SRS.
+
+---
+
+Prompt 02
+
+Dựa trên kết quả phân tích trước đó.
+
+Hãy đề xuất các chức năng cốt lõi cho từng Module.
+
+Mỗi chức năng cần mô tả ngắn gọn.
+
+Không sinh Use Case.
+
+---
+
+Prompt 03
+
+Dựa trên danh sách chức năng.
+
+Hãy viết User Stories theo chuẩn Agile.
+
+Format:
+
+As a...
+I want...
+So that...
+
+Viết cho toàn bộ Actors.
+
+---
+
+Prompt 04
+
+Dựa trên User Stories.
+
+Hãy xây dựng Software Requirements Specification (SRS) phần Functional Requirements.
+
+Mỗi chức năng cần có:
+
+* Requirement ID
+* Name
+* Description
+* Actor
+* Preconditions
+* Main Flow
+* Alternative Flow
+* Postconditions
+
+---
+
+Prompt 05
+
+Kiểm tra lại Functional Requirements.
+
+Nếu còn thiếu nghiệp vụ hoặc thiếu chức năng thì hãy bổ sung.
+
+Đặc biệt kiểm tra:
+
+* Booking
+* Payment
+* Check-in
+* Check-out
+* Room Status
+
+---
+
+Prompt 06
+
+Từ Functional Requirements.
+
+Hãy sinh sơ đồ Use Case bằng Mermaid.
+
+Không sinh ERD.
+
+---
+
+Prompt 07
+
+Kiểm tra sơ đồ Use Case.
+
+Nếu thiếu Actor hoặc thiếu Use Case thì hãy cập nhật lại.
+
+Đảm bảo tất cả Actors đều có chức năng tương ứng.
+
+---
+
+Prompt 08
+
+Thiết kế cơ sở dữ liệu.
+
+Sinh danh sách bảng.
+
+Bao gồm:
+
+* Table Name
+* Columns
+* Primary Key
+* Foreign Key
+
+Không cần SQL.
+
+---
+
+Prompt 09
+
+Kiểm tra thiết kế Database.
+
+Nếu còn thiếu bảng hoặc quan hệ thì bổ sung.
+
+Đảm bảo chuẩn hóa dữ liệu và tránh dư thừa.
+
+---
+
+Prompt 10
+
+Sinh sơ đồ ERD bằng Mermaid.
+
+Thể hiện đầy đủ:
+
+* 1-1
+* 1-N
+* N-N
+
+Không sinh SQL.
+
+---
+
+Prompt 11
+
+Kiểm tra lại ERD.
+
+Nếu phát hiện quan hệ chưa hợp lý thì chỉnh sửa.
+
+Đảm bảo toàn bộ Foreign Key đều chính xác.
+
+---
+
+Prompt 12
+
+Thiết kế RESTful API.
+
+Liệt kê đầy đủ:
+
+* HTTP Method
+* URL
+* Request
+* Response
+* HTTP Status Code
+
+Cho toàn bộ chức năng.
+
+---
+
+Prompt 13
+
+Kiểm tra lại REST API.
+
+Đảm bảo:
+
+* Tuân thủ chuẩn REST
+* Không trùng endpoint
+* HTTP Status phù hợp
+* Đặt tên endpoint hợp lý
+
+Nếu cần thì chỉnh sửa.
+
+---
+
+Prompt 14
+
+Thiết kế kiến trúc Backend.
+
+Sử dụng:
+
+* Spring Boot
+* Java 21
+* Maven
+* MySQL
+
+Mô tả các tầng:
+
+* Controller
+* Service
+* Repository
+* Entity
+* DTO
+* Mapper
+* Exception
+* Validation
+* Security
+
+---
+
+Prompt 15
+
+Thiết kế package theo Clean Architecture.
+
+Không sinh code.
+
+Chỉ mô tả cấu trúc package.
+
+---
+
+Prompt 16
+
+Sinh source code backend hoàn chỉnh.
+
+Yêu cầu:
+
+* Java 21
+* Spring Boot
+* Spring Security
+* JWT Authentication
+* Spring Data JPA
+* MySQL
+* Lombok
+* MapStruct
+* Bean Validation
+* Swagger/OpenAPI
+* Global Exception Handler
+* Logging
+* API Response chuẩn
+
+---
+
+Prompt 17
+
+Kiểm tra source code.
+
+Phân tích và phát hiện lỗi về:
+
+* Security
+* Validation
+* Business Logic
+* Exception Handling
+* API Design
+* Database Mapping
+
+Nếu phát hiện lỗi thì sửa.
+
+---
+
+Prompt 18
+
+Sinh Unit Test.
+
+Bao gồm:
+
+* Service Test
+* Controller Test
+
+Sử dụng:
+
+* JUnit 5
+* Mockito
+* MockMvc
+
+Đảm bảo các test có thể chạy thành công.
+
+---
+
+Prompt 19
+
+Sinh dữ liệu mẫu.
+
+Bao gồm:
+
+* 20 Customers
+* 30 Rooms
+* 50 Bookings
+* 50 Payments
+
+Sinh dưới dạng file SQL.
+
+---
+
+Prompt 20
+
+Sinh tài liệu Software Requirements Specification (SRS) hoàn chỉnh.
+
+Yêu cầu:
+
+* Theo chuẩn IEEE SRS
+* Có Table of Contents
+* Có Functional Requirements
+* Có Non-functional Requirements
+* Có Business Rules
+* Có REST API Specification
+* Có Use Case Diagram
+* Có ERD
+
+Không để mã Mermaid trong tài liệu.
+
+Các sơ đồ phải được render thành hình ảnh.
+
+Loại bỏ hoàn toàn các câu mang tính hội thoại của AI như:
+
+* Here is your document...
+* Certainly...
+* I hope this helps...
+* Let me know if...
+
+Xuất tài liệu dưới định dạng DOCX và PDF với bố cục chuyên nghiệp.

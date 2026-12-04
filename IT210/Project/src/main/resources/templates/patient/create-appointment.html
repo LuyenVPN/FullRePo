@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt Lịch Khám - Smart Healthcare</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f5f7fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 24px;
+      color: white !important;
+    }
+
+    .container-wrapper {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px;
+      border-radius: 10px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      opacity: 0.9;
+      font-size: 16px;
+    }
+
+    .form-container {
+      background: white;
+      border-radius: 10px;
+      padding: 40px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-section {
+      margin-bottom: 30px;
+    }
+
+    .form-section h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #667eea;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #667eea;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 12px 40px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-cancel {
+      background: #e0e0e0;
+      color: #333;
+      padding: 12px 40px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .btn-cancel:hover {
+      background: #d0d0d0;
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .button-group {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .alert {
+      margin-bottom: 20px;
+    }
+
+    .info-box {
+      background: #f0f4ff;
+      border-left: 4px solid #667eea;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+
+    .info-box i {
+      color: #667eea;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+      <i class="fas fa-hospital"></i> Smart Healthcare
+    </a>
+    <a href="/patient/dashboard" class="btn btn-light">← Quay Lại</a>
+  </div>
+</nav>
+
+<div class="container-wrapper">
+  <div class="page-header">
+    <h1><i class="fas fa-calendar-plus"></i> Đặt Lịch Khám</h1>
+    <p>Vui lòng chọn chuyên khoa, bác sĩ và thời gian khám bệnh</p>
+  </div>
+
+  <div class="form-container">
+    <div class="info-box">
+      <i class="fas fa-info-circle"></i>
+      <strong>Lưu ý:</strong> Bạn chỉ có thể đặt lịch cho những slot thời gian sắp tới.
+    </div>
+
+    <form action="/patient/appointments/create" method="post">
+      <!-- Chuyên khoa -->
+      <div class="form-section">
+        <h3><i class="fas fa-stethoscope"></i> Chuyên Khoa</h3>
+        <div class="form-group">
+          <label for="specialty">Chọn Chuyên Khoa *</label>
+          <select id="specialty" name="specialty" required onchange="loadDoctors()">
+            <option value="">-- Chọn Chuyên Khoa --</option>
+            <option value="1">Tim Mạch</option>
+            <option value="2">Hô Hấp</option>
+            <option value="3">Tiêu Hóa</option>
+            <option value="4">Thần Kinh</option>
+            <option value="5">Nhi Khoa</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Bác sĩ -->
+      <div class="form-section">
+        <h3><i class="fas fa-user-md"></i> Bác Sĩ</h3>
+        <div class="form-group">
+          <label for="doctor">Chọn Bác Sĩ *</label>
+          <select id="doctor" name="doctor" required onchange="loadTimeSlots()">
+            <option value="">-- Chọn Bác Sĩ --</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Thời gian -->
+      <div class="form-section">
+        <h3><i class="fas fa-clock"></i> Thời Gian</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Ngày Khám *</label>
+            <input type="date" id="date" name="date" required onchange="loadTimeSlots()" />
+          </div>
+          <div class="form-group">
+            <label for="time">Giờ Khám *</label>
+            <select id="time" name="time" required>
+              <option value="">-- Chọn Giờ --</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ghi chú -->
+      <div class="form-section">
+        <h3><i class="fas fa-clipboard"></i> Ghi Chú</h3>
+        <div class="form-group">
+          <label for="notes">Mô Tả Triệu Chứng (Tùy Chọn)</label>
+          <textarea id="notes" name="notes" rows="4" placeholder="Mô tả các triệu chứng hoặc vấn đề sức khỏe..."></textarea>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-check"></i> Xác Nhận Đặt Lịch
+        </button>
+        <a href="/patient/dashboard" class="btn-cancel">
+          <i class="fas fa-times"></i> Hủy
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function loadDoctors() {
+    // Logic để tải danh sách bác sĩ theo chuyên khoa
+    const specialty = document.getElementById('specialty').value;
+    // Bạn sẽ gọi API backend tại đây
+    console.log('Loading doctors for specialty:', specialty);
+  }
+
+  function loadTimeSlots() {
+    // Logic để tải các slot thời gian khả dụng
+    const date = document.getElementById('date').value;
+    const doctor = document.getElementById('doctor').value;
+    // Bạn sẽ gọi API backend tại đây
+    console.log('Loading time slots for:', date, doctor);
+  }
+
+  // Set ngày tối thiểu là hôm nay
+  document.getElementById('date').min = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>

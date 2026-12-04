@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Todo</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2 th:text="#{edit}"></h2>
+
+    <form th:action="@{/update}" method="post" th:object="${todo}">
+
+        <input type="hidden" th:field="*{id}">
+
+        <input type="text" th:field="*{content}" th:placeholder="#{content}">
+        <span class="error" th:errors="*{content}"></span>
+
+        <input type="date" th:field="*{dueDate}">
+        <span class="error" th:errors="*{dueDate}"></span>
+
+        <select th:field="*{status}">
+            <option value="" th:text="#{select}"></option>
+            <option th:each="s : ${T(com.example.baitaptest.entity.Status).values()}"
+                    th:value="${s}"
+                    th:text="${s}">
+            </option>
+        </select>
+
+        <span class="error" th:errors="*{status}"></span>
+        <select th:field="*{priority}">
+            <option value="" th:text="#{select}"></option>
+            <option th:each="p : ${T(com.example.baitaptest.entity.Priority).values()}"
+                    th:value="${p}"
+                    th:text="${p}">
+            </option>
+        </select>
+
+        <span class="error" th:errors="*{priority}"></span>
+
+        <button type="submit" class="btn edit" th:text="#{edit}"></button>
+    </form>
+
+    <br>
+    <a th:href="@{/todos}" class="btn" th:text="#{back}"></a>
+
+</div>
+
+</body>
+</html>

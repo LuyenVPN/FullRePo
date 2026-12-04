@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h2>Artifact List</h2>
+<a href="/add">Add New Artifact</a>
+<table border="1" cellspacing="10">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Origin</th>
+        <th>Date</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="a : ${artifacts}">
+        <td th:text="${a.id}"></td>
+        <td th:text="${a.name}"></td>
+        <td th:text="${a.origin}"></td>
+        <td th:text="${#temporals.format(a.date, 'dd/MM/yyyy')}"></td>
+        <td>
+            <a th:href="@{'/edit/' + ${a.id}}">Edit</a> |
+            <a th:href="@{'/delete/' + ${a.id}}"
+            onclick="return confirm('Có chắc chắn muốn xóa không')"
+            >Delete</a>
+        </td>
+    </tr>
+</table>
+<br>
+<p th:if="${#lists.isEmpty(artifacts)}">Chưa có hiện vật nào trong bảo tàng</p>
+</body>
+</html>

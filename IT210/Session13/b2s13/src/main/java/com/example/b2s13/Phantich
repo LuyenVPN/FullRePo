@@ -1,0 +1,24 @@
+PHẦN 1: PHÂN TÍCH
+1. Vì sao phải có @Id?
+Trong Hibernate, mỗi Entity bắt buộc phải có một khóa chính (Primary Key) để định danh duy nhất mỗi bản ghi trong cơ sở dữ liệu. Annotation @Id được sử dụng để đánh dấu thuộc tính này.
+Nếu không có @Id, Hibernate sẽ:
+Không xác định được bản ghi tương ứng với object
+Không thực hiện được các thao tác CRUD (thêm, sửa, xóa, truy vấn)
+Không quản lý được trạng thái của đối tượng trong Session
+Do đó, hệ thống sẽ báo lỗi:
+"No identifier specified for entity"
+
+2. Cách đổi tên bảng khác với tên class
+Mặc định, Hibernate sử dụng tên class làm tên bảng trong database.
+Ví dụ: class Medicine → bảng Medicine
+
+Tuy nhiên, để đặt tên bảng theo quy chuẩn (viết thường, số nhiều), ta sử dụng annotation @Table:
+@Table(name = "medicines")
+
+Kết hợp với @Entity:
+@Entity
+@Table(name = "medicines")
+
+Cách này giúp:
+Đặt tên bảng theo đúng quy định
+Tách biệt giữa tên class và tên bảng trong database

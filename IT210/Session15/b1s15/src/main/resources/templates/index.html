@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lọc sản phẩm</title>
+</head>
+<body>
+
+<h2>Lọc sản phẩm</h2>
+
+<form action="/filter" method="get">
+    Danh mục:
+    <input type="text" name="category" placeholder="Điện thoại">
+
+    Giá tối đa:
+    <input type="number" name="maxPrice">
+
+    <button type="submit">Lọc</button>
+</form>
+
+<hr>
+
+<h3>Danh sách sản phẩm</h3>
+
+<table border="1">
+    <tr>
+        <th>Tên</th>
+        <th>Danh mục</th>
+        <th>Giá</th>
+        <th>Tồn kho</th>
+    </tr>
+
+    <tr th:each="p : ${products}">
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.category}"></td>
+        <td th:text="${p.price}"></td>
+        <td th:text="${p.stockQuantity}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

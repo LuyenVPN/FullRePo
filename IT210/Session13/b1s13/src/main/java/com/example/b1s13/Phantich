@@ -1,0 +1,46 @@
+PHẦN 1: PHÂN TÍCH LỖI CẤU HÌNH HIBERNATE
+1. Nguyên nhân lỗi thiếu hibernate.dialect
+Trong Hibernate, thuộc tính hibernate.dialect được sử dụng để xác định loại hệ quản trị cơ sở dữ liệu (Database Management System - DBMS) mà ứng dụng đang kết nối tới, ví dụ như MySQL, PostgreSQL, Oracle,...
+Hibernate không sử dụng một chuẩn SQL chung cho tất cả các hệ quản trị, mà sẽ sinh ra các câu lệnh SQL tương ứng với từng loại database cụ thể. Mỗi hệ quản trị có sự khác biệt về:
+Cú pháp truy vấn SQL (LIMIT, OFFSET, FETCH,...)
+Kiểu dữ liệu (BOOLEAN, TEXT, DATE,...)
+Cơ chế tự tăng (AUTO_INCREMENT, SEQUENCE,...)
+
+Ví dụ:
+MySQL sử dụng cú pháp LIMIT
+PostgreSQL cũng sử dụng LIMIT nhưng cách xử lý kiểu dữ liệu có thể khác
+Oracle sử dụng FETCH FIRST ... ROWS ONLY
+
+Do đó, Hibernate cần biết chính xác database đang sử dụng để:
+Sinh câu lệnh SQL phù hợp
+Mapping đúng kiểu dữ liệu Java sang database
+Thực hiện các thao tác CRUD chính xác
+Nếu không cấu hình hibernate.dialect, Hibernate sẽ không thể xác định được loại database, dẫn đến:
+Không thể sinh SQL hợp lệ
+Không thể ánh xạ dữ liệu đúng cách
+Không khởi tạo được SessionFactory
+Kết quả là ứng dụng sẽ bị lỗi ngay khi khởi động với thông báo:
+"Hibernate Dialect must be explicitly set"
+
+2. Thuộc tính giúp tự động tạo bảng từ Entity
+Để Hibernate có thể tự động tạo bảng trong database dựa trên các class Entity đã định nghĩa, ta sử dụng thuộc tính:
+hibernate.hbm2ddl.auto
+Thuộc tính này cho phép Hibernate tự động quản lý cấu trúc database (schema) dựa trên các Entity trong chương trình.
+Các giá trị thường dùng:
+create: Xóa toàn bộ bảng cũ và tạo lại từ đầu mỗi lần chạy ứng dụng
+update: Cập nhật bảng theo Entity (giữ lại dữ liệu cũ)
+create-drop: Tạo bảng khi khởi động và xóa khi ứng dụng kết thúc
+validate: Chỉ kiểm tra sự khớp giữa Entity và bảng, không thay đổi database
+
+Trong bài toán này, để hệ thống tự động tạo các bảng như medicines, prescriptions từ các class Java, ta sử dụng:
+hibernate.hbm2ddl.auto = update
+
+Khi sử dụng giá trị update:
+Nếu bảng chưa tồn tại → Hibernate sẽ tự tạo mới
+Nếu bảng đã tồn tại → Hibernate sẽ tự động cập nhật cấu trúc (thêm cột, thay đổi kiểu dữ liệu nếu cần)
+
+3. Kết luận
+Thuộc tính hibernate.dialect là bắt buộc để Hibernate xác định loại database và sinh câu lệnh SQL phù hợp.
+Nếu thiếu thuộc tính này, ứng dụng sẽ không thể khởi động.
+Thuộc tính hibernate.hbm2ddl.auto giúp tự động tạo và đồng bộ bảng từ các class Entity.
+Giá trị update là lựa chọn phù hợp trong quá trình phát triển vì không làm mất dữ liệu hiện có.

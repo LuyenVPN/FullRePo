@@ -1,0 +1,19 @@
+## **Phần 1 – Phân tích**
+
+`spring-boot-starter-web` được gọi là “Starter” vì nó là một **gói dependency tổng hợp** trong Spring Boot, dùng để khởi tạo nhanh ứng dụng web mà không cần cấu hình phức tạp.
+
+Thay vì phải tự thêm từng thư viện riêng lẻ, starter này đã **đóng gói sẵn toàn bộ những thành phần cần thiết** cho một web application. Cụ thể, khi sử dụng `spring-boot-starter-web`, bạn không cần tự khai báo các thư viện như:
+
+* Spring MVC để xử lý request/response
+* Jackson để chuyển đổi dữ liệu JSON
+* Apache Tomcat để chạy server
+* Các thư viện logging (Logback, SLF4J)
+* Validation API
+
+Tất cả các dependency này đã được Spring Boot **tự động tích hợp và đảm bảo tương thích phiên bản**.
+
+Ngoài ra, nhờ cơ chế **Auto-configuration**, Spring Boot sẽ tự cấu hình các thành phần quan trọng như DispatcherServlet, JSON converter, và web context mà không cần viết XML. Điều này giúp giảm đáng kể độ phức tạp so với hệ thống legacy.
+
+Bên cạnh đó, Starter này còn tích hợp **Embedded Tomcat**, cho phép ứng dụng chạy trực tiếp bằng lệnh `run` mà không cần cài đặt server bên ngoài.
+
+Tóm lại, `spring-boot-starter-web` được gọi là “Starter” vì nó đóng vai trò như một **bộ khởi tạo hoàn chỉnh**, giúp developer tiết kiệm thời gian cấu hình, giảm lỗi và có thể chạy ứng dụng web ngay lập tức.

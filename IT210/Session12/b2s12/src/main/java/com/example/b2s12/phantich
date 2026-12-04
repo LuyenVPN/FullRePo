@@ -1,0 +1,13 @@
+Phân tích: Vì sao trong Spring Boot không cần khai báo version cho dependency?
+
+Trong Spring Boot, việc không cần ghi rõ version cho các thư viện thuộc hệ sinh thái Spring là nhờ cơ chế quản lý phụ thuộc tập trung (Dependency Management).
+
+Spring Boot sử dụng một thành phần quan trọng gọi là BOM (Bill Of Materials). Đây là một file cấu hình chứa sẵn danh sách các thư viện cùng với phiên bản tương ứng đã được kiểm tra kỹ lưỡng. Khi developer thêm một dependency (ví dụ như spring-boot-starter-web), hệ thống build như Gradle hoặc Maven sẽ tự động lấy version phù hợp từ BOM mà không cần khai báo thủ công.
+
+Cơ chế này mang lại lợi ích lớn về tính tương thích. Trong một ứng dụng web, nhiều thư viện như Spring MVC, Jackson hay Apache Tomcat phải hoạt động đồng bộ với nhau. Nếu tự chọn version riêng lẻ, rất dễ xảy ra xung đột dependency hoặc lỗi khi chạy chương trình. Spring Boot giải quyết vấn đề này bằng cách cung cấp các version đã được đảm bảo tương thích.
+
+Ngoài ra, việc không cần khai báo version giúp giảm đáng kể độ phức tạp trong cấu hình. Developer không cần tốn thời gian tìm kiếm version phù hợp hay xử lý lỗi liên quan đến dependency, từ đó có thể tập trung hơn vào việc phát triển logic nghiệp vụ.
+
+Trong trường hợp đặc biệt, người dùng vẫn có thể ghi đè (override) version của một thư viện nếu cần. Tuy nhiên, điều này nên được cân nhắc cẩn thận vì có thể làm mất đi sự ổn định mà Spring Boot đã thiết lập sẵn.
+
+Tóm lại, Spring Boot không yêu cầu khai báo version cho dependency vì đã sử dụng BOM để quản lý tập trung, đảm bảo tương thích và tối giản hóa quá trình phát triển ứng dụng.

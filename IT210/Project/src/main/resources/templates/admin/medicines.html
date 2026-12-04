@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Thuốc - Smart Healthcare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+            color: white !important;
+        }
+
+        .container-wrapper {
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .btn-new {
+            background: white;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-new:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-section h4 {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .search-box input:focus,
+        .search-box select:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        .search-box button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .search-box button:hover {
+            background: #5568d3;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-low {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit {
+            background: #2196F3;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #0b7dda;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px;
+        }
+
+        .pagination a,
+        .pagination span {
+            padding: 8px 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .pagination a:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .pagination .active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-hospital"></i> Smart Healthcare
+        </a>
+        <a href="/admin/dashboard" class="btn btn-light">← Quay Lại</a>
+    </div>
+</nav>
+
+<div class="container-wrapper">
+    <div class="page-header">
+        <h1><i class="fas fa-pills"></i> Quản Lý Thuốc</h1>
+        <a href="/admin/medicines/create" class="btn-new">
+            <i class="fas fa-plus"></i> Thêm Thuốc Mới
+        </a>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-section">
+        <h4><i class="fas fa-filter"></i> Lọc & Tìm Kiếm</h4>
+        <div class="search-box">
+            <input type="text" placeholder="Tìm kiếm tên thuốc..." />
+            <select>
+                <option>-- Tất cả --</option>
+                <option>Có Sẵn</option>
+                <option>Hết Hàng</option>
+            </select>
+            <button><i class="fas fa-search"></i> Tìm Kiếm</button>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>Mã Thuốc</th>
+                <th>Tên Thuốc</th>
+                <th>Liều Lượng</th>
+                <th>Đơn Vị</th>
+                <th>Tồn Kho</th>
+                <th>Giá (VND)</th>
+                <th>Trạng Thái</th>
+                <th>Hành Động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>MED001</td>
+                <td>Amoxicillin</td>
+                <td>500mg</td>
+                <td>Viên</td>
+                <td>120</td>
+                <td>15,000</td>
+                <td><span class="status-badge status-active">Có Sẵn</span></td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn-small btn-edit"><i class="fas fa-edit"></i> Sửa</button>
+                        <button class="btn-small btn-delete"><i class="fas fa-trash"></i> Xóa</button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>MED002</td>
+                <td>Paracetamol</td>
+                <td>500mg</td>
+                <td>Viên</td>
+                <td>85</td>
+                <td>12,000</td>
+                <td><span class="status-badge status-active">Có Sẵn</span></td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn-small btn-edit"><i class="fas fa-edit"></i> Sửa</button>
+                        <button class="btn-small btn-delete"><i class="fas fa-trash"></i> Xóa</button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>MED003</td>
+                <td>Vitamin C</td>
+                <td>1000mg</td>
+                <td>Viên</td>
+                <td>10</td>
+                <td>8,500</td>
+                <td><span class="status-badge status-low">Hết Hàng</span></td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn-small btn-edit"><i class="fas fa-edit"></i> Sửa</button>
+                        <button class="btn-small btn-delete"><i class="fas fa-trash"></i> Xóa</button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>MED004</td>
+                <td>Ibuprofen</td>
+                <td>400mg</td>
+                <td>Viên</td>
+                <td>200</td>
+                <td>9,000</td>
+                <td><span class="status-badge status-active">Có Sẵn</span></td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn-small btn-edit"><i class="fas fa-edit"></i> Sửa</button>
+                        <button class="btn-small btn-delete"><i class="fas fa-trash"></i> Xóa</button>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td>MED005</td>
+                <td>Omeprazole</td>
+                <td>20mg</td>
+                <td>Viên</td>
+                <td>0</td>
+                <td>25,000</td>
+                <td><span class="status-badge status-inactive">Hết Hàng</span></td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn-small btn-edit"><i class="fas fa-edit"></i> Sửa</button>
+                        <button class="btn-small btn-delete"><i class="fas fa-trash"></i> Xóa</button>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            <span class="active">1</span>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">›</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.querySelectorAll('.btn-delete').forEach(btn => {
+        btn.addEventListener('click', function() {
+            if (confirm('Bạn chắc chắn muốn xóa thuốc này?')) {
+                alert('Đã xóa thành công!');
+            }
+        });
+    });
+</script>
+</body>
+</html>

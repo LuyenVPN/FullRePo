@@ -1,0 +1,23 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Build Maven
+target/
+
+# Build Gradle
+build/
+
+# Java compiled files
+*.class
+
+# Logs
+*.log

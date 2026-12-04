@@ -1,0 +1,251 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user {
+    font-weight: bold;
+    color: #555;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.lang a {
+    margin-right: 10px;
+    text-decoration: none;
+    color: #007bff;
+}
+
+.msg {
+    color: green;
+    font-weight: bold;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #007bff;
+    color: white;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #f1f1f1;
+}
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    color: white;
+    font-size: 12px;
+}
+
+.status {
+    background: #17a2b8;
+}
+
+.priority {
+    background: #ffc107;
+    color: black;
+}
+
+.form-card {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+input {
+    display: block;
+    width: 250px;
+    margin: 10px 0;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+}
+
+.btn {
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+}
+
+.edit {
+    background: #28a745;
+}
+
+.delete {
+    background: #dc3545;
+}
+
+.submit {
+    background: #007bff;
+    border: none;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background: #0056b3;
+}
+.btn-add {
+    display: inline-block;
+    background: #007bff;
+    color: white;
+    padding: 7px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    margin: 10px 0;
+    transition: 0.2s;
+}
+
+.btn-add:hover {
+    background: #0056b3;
+}
+
+.form-card {
+    width: 400px;
+    margin: 30px auto;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    margin: 10px 0 5px 0;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input:focus, select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+label {
+    font-weight: 600;
+    margin-top: 10px;
+    display: block;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.submit {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: none;
+    background: #28a745;
+    color: white;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background: #1e7e34;
+}
+
+.center-box {
+    width: 400px;
+    margin: 100px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.center-box h2 {
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.center-box input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.center-box button {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.center-box button:hover {
+    background: #0056b3;
+}
+
+.lang {
+    margin: 15px 0;
+    text-align: right;
+}
+
+.lang-btn {
+    display: inline-block;
+    margin: 0 8px;
+    padding: 5px 12px;
+    background: #f0f0f0;
+    color: #007bff;
+    text-decoration: none;
+    border-radius: 3px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.lang-btn:hover {
+    background: #e0e0e0;
+    color: #0056b3;
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý đơn hàng</title>
+</head>
+<body>
+
+<h2>Danh sách đơn hàng</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Trạng thái</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="o : ${orders}">
+        <td th:text="${o.id}"></td>
+        <td th:text="${o.status}"></td>
+        <td>
+            <form th:action="@{'/orders/cancel/' + ${o.id}}" method="post">
+                <button type="submit">Hủy</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

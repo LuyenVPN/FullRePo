@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Điều Khiển Admin - Smart Healthcare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .sidebar-header i {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-header h3 {
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-menu a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 15px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu a i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 59, 48, 0.8);
+            border: none;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 59, 48, 1);
+        }
+
+        .main-content {
+            padding: 40px 20px;
+        }
+
+        .content-header {
+            margin-bottom: 40px;
+        }
+
+        .content-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .content-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .action-card-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .action-card-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .action-card-body {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .action-card-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-action:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .dashboard-summary {
+            background: white;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 24px;
+        }
+
+        .summary-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #333;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .summary-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 16px;
+            border-left: 4px solid #667eea;
+        }
+
+        .summary-item .label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .summary-item .value {
+            font-size: 24px;
+            font-weight: 800;
+            color: #333;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                min-height: auto;
+                margin-bottom: 20px;
+            }
+
+            .content-header h1 {
+                font-size: 24px;
+            }
+
+            .stats-container,
+            .action-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Admin</h3>
+                </div>
+
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="/admin/dashboard">
+                            <i class="fas fa-home"></i> Trang Chủ
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/medicines">
+                            <i class="fas fa-pills"></i> Quản Lý Thuốc
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/medicines/create">
+                            <i class="fas fa-plus-circle"></i> Thêm Thuốc Mới
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/users">
+                            <i class="fas fa-users"></i> Quản Lý Người Dùng
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/prescriptions">
+                            <i class="fas fa-file-prescription"></i> Duyệt Đơn Thuốc
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/admin/statistics">
+                            <i class="fas fa-chart-line"></i> Thống Kê
+                        </a>
+                    </li>
+                </ul>
+
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Đăng Xuất
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="main-content">
+                <div class="content-header">
+                    <h1>Bảng Điều Khiển Quản Trị</h1>
+                    <p>Quản lý hệ thống Smart Healthcare Platform</p>
+                </div>
+
+                <div class="dashboard-summary">
+                    <div class="summary-title">Tổng Quan Hệ Thống</div>
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <div class="label">Tổng Người Dùng</div>
+                            <div class="value" th:text="${totalUsers}">0</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="label">Bệnh Nhân</div>
+                            <div class="value" th:text="${totalPatients}">0</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="label">Bác Sĩ</div>
+                            <div class="value" th:text="${totalDoctors}">0</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="label">Thuốc</div>
+                            <div class="value" th:text="${totalMedicines}">0</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="label">Lịch Hẹn</div>
+                            <div class="value" th:text="${totalAppointments}">0</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="label">Hồ Sơ Y Tế</div>
+                            <div class="value" th:text="${totalMedicalRecords}">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <i class="fas fa-users stat-icon"></i>
+                        <div class="stat-number" th:text="${totalUsers}">0</div>
+                        <div class="stat-label">Tổng Người Dùng</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-user-circle stat-icon"></i>
+                        <div class="stat-number" th:text="${totalPatients}">0</div>
+                        <div class="stat-label">Bệnh Nhân</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-user-md stat-icon"></i>
+                        <div class="stat-number" th:text="${totalDoctors}">0</div>
+                        <div class="stat-label">Bác Sĩ</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-pills stat-icon"></i>
+                        <div class="stat-number" th:text="${totalMedicines}">0</div>
+                        <div class="stat-label">Loại Thuốc</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check stat-icon"></i>
+                        <div class="stat-number" th:text="${totalAppointments}">0</div>
+                        <div class="stat-label">Lịch Hẹn</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fas fa-file-medical stat-icon"></i>
+                        <div class="stat-number" th:text="${totalMedicalRecords}">0</div>
+                        <div class="stat-label">Hồ Sơ Y Tế</div>
+                    </div>
+                </div>
+
+                <div class="action-cards">
+                    <div class="action-card">
+                        <div class="action-card-header">
+                            <i class="fas fa-pills action-card-icon"></i>
+                            <div class="action-card-title">Quản Lý Thuốc</div>
+                        </div>
+                        <div class="action-card-body">
+                            <p class="action-card-description">Thêm, sửa, xóa, và quản lý danh mục thuốc</p>
+                            <a href="/admin/medicines" class="btn-action">
+                                <i class="fas fa-arrow-right"></i> Đi Tới
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="action-card-header">
+                            <i class="fas fa-file-prescription action-card-icon"></i>
+                            <div class="action-card-title">Duyệt Đơn Thuốc</div>
+                        </div>
+                        <div class="action-card-body">
+                            <p class="action-card-description">Kiểm tra và duyệt các đơn thuốc từ bác sĩ</p>
+                            <a href="/admin/prescriptions" class="btn-action">
+                                <i class="fas fa-arrow-right"></i> Đi Tới
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="action-card-header">
+                            <i class="fas fa-chart-line action-card-icon"></i>
+                            <div class="action-card-title">Thống Kê</div>
+                        </div>
+                        <div class="action-card-body">
+                            <p class="action-card-description">Xem báo cáo và thống kê chi tiết</p>
+                            <a href="/admin/statistics" class="btn-action">
+                                <i class="fas fa-arrow-right"></i> Đi Tới
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-summary">
+                    <div class="summary-title">Ghi Chú</div>
+                    <p class="mb-0 text-muted">
+                        Dashboard này đã được đồng bộ theo route hiện tại của project.
+                        Các số liệu đang lấy từ repository và service đã có sẵn.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

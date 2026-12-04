@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="5ec39b1c-bc7f-4470-ac6f-0d7910722927" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/Session11/bai1/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/Session11/bai1/src/main/resources/application.yaml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_C:/Users/luyen/OneDrive/Máy tính/IT213" value="3I0ANTAvusiG7XMEPsrL5iUmU4Q" />
+    </persistenceIdMap>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/Session11" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "LuyenVPN"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/vthang0412/IT213_AI_Integration_in_Action_SS11.git",
+    "accountId": "bfc73333-7d5f-47da-821e-bd895e08d5e3"
+  }
+}]]></component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0000000053321811" />
+      <entry key="MS500" value="1.0332161308964247" />
+      <entry key="S2" value="2.1683761342570658" />
+      <entry key="S5" value="3.72093356976604" />
+      <entry key="S10" value="4.669837755249087" />
+      <entry key="S30" value="5.5048927628964055" />
+      <entry key="S60" value="5.745280966973416" />
+      <entry key="M2" value="5.8707915046283" />
+      <entry key="M5" value="5.947865239047183" />
+      <entry key="M10" value="5.973856748467286" />
+      <entry key="M15" value="5.982554257353047" />
+      <entry key="M30" value="5.991268662481579" />
+      <entry key="H1" value="5.99563221242959" />
+      <entry key="H2" value="5.9978155762289" />
+      <entry key="H4" value="5.998907655582572" />
+      <entry key="D1" value="5.999817924186884" />
+      <entry key="W1" value="5.999973988718656" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.882702999601888" />
+      <entry key="MS500" value="1.0004637042166675" />
+      <entry key="S2" value="2.056118475162012" />
+      <entry key="S5" value="3.6214791367615766" />
+      <entry key="S10" value="4.604554768005354" />
+      <entry key="S30" value="5.47876033872633" />
+      <entry key="S60" value="5.7316003125677755" />
+      <entry key="M2" value="5.863791997949715" />
+      <entry key="M5" value="5.945026499434688" />
+      <entry key="M10" value="5.972430827117273" />
+      <entry key="M15" value="5.981602182592123" />
+      <entry key="M30" value="5.990791893676953" />
+      <entry key="H1" value="5.99539364495337" />
+      <entry key="H2" value="5.997696246695055" />
+      <entry key="H4" value="5.998847979363307" />
+      <entry key="D1" value="5.999807976559447" />
+      <entry key="W1" value="5.9999725675900555" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3I0ANTAvusiG7XMEPsrL5iUmU4Q" />
+  <component name="ProjectSessionTemplates">
+    <option name="panelTemplate">
+      <template>
+        <option name="modeId" value="Ask" />
+        <option name="model">
+          <model>
+            <option name="modelType" value="builtin_id" />
+            <option name="modelValue" value="auto" />
+          </model>
+        </option>
+        <option name="targetType" value="BACKGROUND" />
+        <option name="worktreeMode" value="WORKSPACE" />
+      </template>
+    </option>
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/luyen/OneDrive/Máy tính/IT213/Session12",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\luyen\OneDrive\Máy tính\IT213\Session12" />
+      <recent name="C:\Users\luyen\OneDrive\Máy tính\IT213\Session10" />
+      <recent name="C:\Users\luyen\OneDrive\Máy tính\IT213\Session7" />
+      <recent name="C:\Users\luyen\OneDrive\Máy tính\IT213\Session5" />
+      <recent name="C:\Users\luyen\OneDrive\Máy tính\IT213\Session4" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="JetRunConfigurationType">
+      <module name="IT213" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="KotlinStandaloneScriptRunConfigurationType">
+      <module name="IT213" />
+      <option name="filePath" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.27258.48" />
+        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.27258.48" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="5ec39b1c-bc7f-4470-ac6f-0d7910722927" name="Changes" comment="" />
+      <created>1786891072146</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1786891072146</updated>
+      <workItem from="1786891073330" duration="1403000" />
+      <workItem from="1786935855110" duration="63000" />
+      <workItem from="1786938737585" duration="834000" />
+      <workItem from="1787021430793" duration="18000" />
+      <workItem from="1787077179157" duration="195000" />
+      <workItem from="1787106462111" duration="106000" />
+      <workItem from="1787273119813" duration="744000" />
+      <workItem from="1787511882342" duration="1234000" />
+      <workItem from="1787513189672" duration="61000" />
+      <workItem from="1787624563627" duration="1312000" />
+      <workItem from="1787789634112" duration="750000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<configuration>
+
+    <!-- ================= DEV ================= -->
+    <springProfile name="dev">
+
+        <appender name="CONSOLE"
+                  class="ch.qos.logback.core.ConsoleAppender">
+
+            <encoder>
+                <pattern>
+                    %d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+                </pattern>
+            </encoder>
+
+        </appender>
+
+        <root level="DEBUG">
+            <appender-ref ref="CONSOLE"/>
+        </root>
+
+    </springProfile>
+
+
+    <!-- ================= PROD ================= -->
+    <springProfile name="prod">
+
+        <appender name="FILE"
+                  class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+            <!-- File log hiện tại -->
+            <file>logs/app.log</file>
+
+            <encoder>
+                <pattern>
+                    %d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+                </pattern>
+            </encoder>
+
+            <rollingPolicy
+                    class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+                <!-- File sau rotate -->
+                <fileNamePattern>
+                    logs/app.%d{yyyy-MM-dd}.%i.log.gz
+                </fileNamePattern>
+
+                <!-- Rotate khi > 10MB -->
+                <maxFileSize>10MB</maxFileSize>
+
+                <!-- Giữ tối đa 30 ngày -->
+                <maxHistory>30</maxHistory>
+
+            </rollingPolicy>
+
+        </appender>
+
+        <root level="INFO">
+            <appender-ref ref="FILE"/>
+        </root>
+
+    </springProfile>
+
+</configuration>

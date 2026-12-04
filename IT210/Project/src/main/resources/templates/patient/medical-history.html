@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch Sử Bệnh Án - Smart Healthcare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+            color: white !important;
+        }
+
+        .container-wrapper {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .medical-record {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .record-header {
+            background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .record-date {
+            font-size: 18px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .record-doctor {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .record-body {
+            padding: 20px;
+        }
+
+        .record-section {
+            margin-bottom: 20px;
+        }
+
+        .record-section h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0f0f0;
+            text-transform: uppercase;
+        }
+
+        .record-content {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .medicine-list {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .medicine-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .medicine-item:last-child {
+            border-bottom: none;
+        }
+
+        .medicine-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .medicine-dosage {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .record-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn-view-detail {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .btn-view-detail:hover {
+            background: #5568d3;
+        }
+
+        .btn-download {
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .btn-download:hover {
+            background: #218838;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            padding-left: 40px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-item:not(:last-child):after {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 20px;
+            width: 4px;
+            height: calc(100% + 10px);
+            background: #e0e0e0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-hospital"></i> Smart Healthcare
+        </a>
+        <a href="/patient/dashboard" class="btn btn-light">← Quay Lại</a>
+    </div>
+</nav>
+
+<div class="container-wrapper">
+    <div class="page-header">
+        <h1><i class="fas fa-file-medical"></i> Lịch Sử Bệnh Án</h1>
+        <p>Xem lại các lần khám bệnh trước đây của bạn</p>
+    </div>
+
+    <!-- Medical Records -->
+    <div class="timeline">
+        <!-- Record 1 -->
+        <div class="timeline-item">
+            <div class="medical-record">
+                <div class="record-header">
+                    <div>
+                        <div class="record-date"><i class="fas fa-calendar"></i> 10/05/2026</div>
+                        <div class="record-doctor"><i class="fas fa-user-md"></i> Dr. Trần Thị B - Chuyên khoa Hô Hấp</div>
+                    </div>
+                </div>
+                <div class="record-body">
+                    <div class="record-section">
+                        <h4><i class="fas fa-stethoscope"></i> Triệu Chứng</h4>
+                        <div class="record-content">
+                            Bệnh nhân nhập viện với triệu chứng: Ho kéo dài, khó thở, sốt cao 38.5°C trong 3 ngày qua.
+                        </div>
+                    </div>
+
+                    <div class="record-section">
+                        <h4><i class="fas fa-microscope"></i> Chẩn Đoán</h4>
+                        <div class="record-content">
+                            Viêm phổi do vi khuẩn. Kết quả X-quang cho thấy dịch trong phổi phải.
+                        </div>
+                    </div>
+
+                    <div class="record-section">
+                        <h4><i class="fas fa-prescription-bottle"></i> Đơn Thuốc</h4>
+                        <div class="medicine-list">
+                            <div class="medicine-item">
+                                <div>
+                                    <div class="medicine-name">Amoxicillin</div>
+                                    <div class="medicine-dosage">500mg x 3 lần/ngày, 7 ngày</div>
+                                </div>
+                            </div>
+                            <div class="medicine-item">
+                                <div>
+                                    <div class="medicine-name">Paracetamol</div>
+                                    <div class="medicine-dosage">500mg x 2 lần/ngày khi sốt, 5 ngày</div>
+                                </div>
+                            </div>
+                            <div class="medicine-item">
+                                <div>
+                                    <div class="medicine-name">Vitamin C</div>
+                                    <div class="medicine-dosage">1000mg x 1 lần/ngày, 10 ngày</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="record-section">
+                        <h4><i class="fas fa-clipboard-list"></i> Lời Khuyên</h4>
+                        <div class="record-content">
+                            Nghỉ ngơi đầy đủ, uống nhiều nước ấm, tránh gió lạnh. Tái khám sau 1 tuần để kiểm tra tiến triển.
+                        </div>
+                    </div>
+
+                    <div class="record-footer">
+                        <button class="btn-view-detail">
+                            <i class="fas fa-eye"></i> Xem Chi Tiết
+                        </button>
+                        <button class="btn-download">
+                            <i class="fas fa-download"></i> Tải PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Record 2 -->
+        <div class="timeline-item">
+            <div class="medical-record">
+                <div class="record-header">
+                    <div>
+                        <div class="record-date"><i class="fas fa-calendar"></i> 03/04/2026</div>
+                        <div class="record-doctor"><i class="fas fa-user-md"></i> Dr. Nguyễn Văn A - Chuyên khoa Tim Mạch</div>
+                    </div>
+                </div>
+                <div class="record-body">
+                    <div class="record-section">
+                        <h4><i class="fas fa-stethoscope"></i> Triệu Chứng</h4>
+                        <div class="record-content">
+                            Đau ngực, hồi hộp, chóng mặt khi vận động mạnh.
+                        </div>
+                    </div>
+
+                    <div class="record-section">
+                        <h4><i class="fas fa-microscope"></i> Chẩn Đoán</h4>
+                        <div class="record-content">
+                            Tachycardia. Kết quả điện tâm đồ bình thường, nhập viện quan sát thêm 24h.
+                        </div>
+                    </div>
+
+                    <div class="record-section">
+                        <h4><i class="fas fa-prescription-bottle"></i> Đơn Thuốc</h4>
+                        <div class="medicine-list">
+                            <div class="medicine-item">
+                                <div>
+                                    <div class="medicine-name">Beta-blocker</div>
+                                    <div class="medicine-dosage">Metoprolol 50mg x 1 lần/ngày</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="record-footer">
+                        <button class="btn-view-detail">
+                            <i class="fas fa-eye"></i> Xem Chi Tiết
+                        </button>
+                        <button class="btn-download">
+                            <i class="fas fa-download"></i> Tải PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Empty State (ẩn nếu có hồ sơ) -->
+    <!-- <div class="empty-state">
+        <i class="fas fa-file-medical"></i>
+        <h3>Không Có Hồ Sơ Bệnh Án</h3>
+        <p>Bạn chưa có hồ sơ bệnh án nào. Hãy đặt lịch khám để tạo hồ sơ!</p>
+    </div> -->
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

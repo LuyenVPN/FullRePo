@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: Session6
+  ai:
+    openai:
+      api-key: ${OPEN_ROUTER_API_KEY}
+      base-url: ${OPEN_ROUTER_BASE_URL}
+      chat:
+        model: ${OPEN_ROUTER_MODEL}
+        temperature: 0.3
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ss6_it213_th?createDatabaseIfNotExist=true
+    username: root
+    password: 1234$
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true

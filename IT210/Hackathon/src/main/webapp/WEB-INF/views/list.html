@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Course List</title>
+</head>
+<body>
+<h1>Danh sách khóa học</h1>
+
+<form th:action="@{/search}" method="get">
+    <input type="text" name="keyword" placeholder="Search..." th:value="${keyword}">
+    <button type="submit">Search</button>
+</form>
+
+<a th:href="@{/add}">ADD</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>CourseName</th>
+        <th>Instructor</th>
+        <th>Duration</th>
+        <th>Thumbnail</th>
+        <th>Hành động</th>
+    </tr>
+    <tr th:each="c : ${courses}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.courseName}"></td>
+        <td th:text="${c.instructor}"></td>
+        <td th:text="${c.duration}"></td>
+        <td><img th:src="@{${c.thumbnail}}" alt="Thumbnail" width="100"></td>
+        <td>
+            <a th:href="@{/edit/{id}(id=${c.id})}">Sửa</a>
+            <a th:href="@{/delete/{id}(id=${c.id})}" onclick="return confirm('Confirm delete?')">Xóa</a>
+        </td>
+    </tr>
+</table>
+
+<p th:if="${courses.size() == 0}">Chưa có khóa học nào trong hệ thống.</p>
+</body>
+</html>

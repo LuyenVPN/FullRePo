@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Checkout</title>
+</head>
+<body>
+
+<h2>Trang thanh toán</h2>
+
+<p th:text="${message}"></p>
+
+<ul th:if="${cart != null}">
+  <li th:each="item : ${cart}" th:text="${item}"></li>
+</ul>
+
+<form action="/checkout" method="post">
+  <button type="submit">Thanh toán</button>
+</form>
+
+</body>
+</html>

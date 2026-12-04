@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo List</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2 th:text="#{title}"></h2>
+
+    <p>
+        <span th:text="#{owner}"></span>:
+        <b th:text="${session.ownerName}"></b>
+    </p>
+
+    <div class="lang">
+        <a href="?lang=vi" class="lang-btn">VI</a> |
+        <a href="?lang=en" class="lang-btn">EN</a>
+    </div>
+
+    <p class="msg" th:text="${msg}"></p>
+
+    <a th:href="@{/add}"
+       style="display:inline-block;
+          background:#007bff;
+          color:white;
+          padding:6px 12px;
+          border-radius:5px;
+          text-decoration:none;
+          font-weight:bold;
+          margin:10px 0;">
+         <span th:text="#{add}"></span>
+    </a>
+
+    <table>
+        <tr>
+            <th th:text="#{no}"></th>
+            <th th:text="#{content}"></th>
+            <th th:text="#{dueDate}"></th>
+            <th th:text="#{status}"></th>
+            <th th:text="#{priority}"></th>
+            <th th:text="#{action}"></th>
+        </tr>
+
+        <tr th:each="t, stat : ${todos}">
+            <td th:text="${stat.count}"></td>
+            <td th:text="${t.content}"></td>
+            <td th:text="${t.dueDate}"></td>
+            <td th:text="${t.status}"></td>
+            <td th:text="${t.priority}"></td>
+            <td>
+                <a th:href="@{'/edit/' + ${t.id}}" class="btn edit" th:text="#{edit}"></a>
+                <a th:href="@{'/delete/' + ${t.id}}" class="btn delete" th:text="#{delete}"
+                   onclick="return confirm('Bạn có chắc muốn xóa không?')"></a>
+            </td>
+        </tr>
+    </table>
+
+</div>
+
+</body>
+</html>

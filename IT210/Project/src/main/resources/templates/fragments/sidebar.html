@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="adminSidebar(active)" class="sidebar p-3 text-white"
+     style="min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); position: sticky; top: 0;">
+    <div class="text-center pb-4 mb-4 border-bottom border-light border-opacity-25">
+        <i class="fas fa-shield-alt fs-1 mb-2"></i>
+        <h3 class="fw-bold m-0">Admin</h3>
+    </div>
+
+    <ul class="list-unstyled">
+        <li class="mb-2">
+            <a href="/admin/dashboard"
+               class="d-block text-white text-decoration-none p-3 rounded-3"
+               th:classappend="${active == 'dashboard'} ? ' bg-white bg-opacity-25' : ''">
+                <i class="fas fa-home me-2"></i> Trang Chủ
+            </a>
+        </li>
+        <li class="mb-2">
+            <a href="/admin/medicines"
+               class="d-block text-white text-decoration-none p-3 rounded-3"
+               th:classappend="${active == 'medicines'} ? ' bg-white bg-opacity-25' : ''">
+                <i class="fas fa-pills me-2"></i> Quản Lý Thuốc
+            </a>
+        </li>
+        <li class="mb-2">
+            <a href="/admin/users"
+               class="d-block text-white text-decoration-none p-3 rounded-3"
+               th:classappend="${active == 'users'} ? ' bg-white bg-opacity-25' : ''">
+                <i class="fas fa-users me-2"></i> Quản Lý Người Dùng
+            </a>
+        </li>
+        <li class="mb-2">
+            <a href="/admin/prescriptions"
+               class="d-block text-white text-decoration-none p-3 rounded-3"
+               th:classappend="${active == 'prescriptions'} ? ' bg-white bg-opacity-25' : ''">
+                <i class="fas fa-file-prescription me-2"></i> Duyệt Đơn Thuốc
+            </a>
+        </li>
+        <li class="mb-2">
+            <a href="/admin/statistics"
+               class="d-block text-white text-decoration-none p-3 rounded-3"
+               th:classappend="${active == 'statistics'} ? ' bg-white bg-opacity-25' : ''">
+                <i class="fas fa-chart-line me-2"></i> Thống Kê
+            </a>
+        </li>
+    </ul>
+
+    <form th:action="@{/logout}" method="post" class="mt-4">
+        <button type="submit" class="btn btn-danger w-100 fw-bold">
+            <i class="fas fa-sign-out-alt"></i> Đăng Xuất
+        </button>
+    </form>
+</div>
+</body>
+</html>

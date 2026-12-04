@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Cá Nhân - Smart Healthcare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+            color: white !important;
+        }
+
+        .container-wrapper {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            border: 3px solid white;
+        }
+
+        .profile-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .profile-header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .profile-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-tabs {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+            background: #f8f9fa;
+        }
+
+        .profile-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .profile-tab:hover {
+            background: white;
+        }
+
+        .profile-tab.active {
+            border-bottom-color: #667eea;
+            color: #667eea;
+            background: white;
+        }
+
+        .profile-content {
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input:disabled {
+            background: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .profile-tabs {
+                flex-direction: column;
+            }
+        }
+
+        .info-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-cancel {
+            background: #e0e0e0;
+            color: #333;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-cancel:hover {
+            background: #d0d0d0;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-hospital"></i> Smart Healthcare
+        </a>
+        <a href="/patient/dashboard" class="btn btn-light">← Quay Lại</a>
+    </div>
+</nav>
+
+<div class="container-wrapper">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <i class="fas fa-user"></i>
+        </div>
+        <h1>Nguyễn Văn Bệnh Nhân</h1>
+        <p>Bệnh nhân - Mã BN: BN001</p>
+    </div>
+
+    <div class="profile-container">
+        <!-- Tabs -->
+        <div class="profile-tabs">
+            <div class="profile-tab active" onclick="switchTab('basic')">
+                <i class="fas fa-user-circle"></i> Thông Tin Cơ Bản
+            </div>
+            <div class="profile-tab" onclick="switchTab('medical')">
+                <i class="fas fa-heartbeat"></i> Thông Tin Y Tế
+            </div>
+            <div class="profile-tab" onclick="switchTab('security')">
+                <i class="fas fa-lock"></i> Bảo Mật
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="profile-content">
+            <!-- Tab: Thông Tin Cơ Bản -->
+            <div id="basic" class="tab-content active">
+                <h3 class="section-title">Thông Tin Cá Nhân</h3>
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullname">Họ và Tên</label>
+                            <input type="text" id="fullname" value="Nguyễn Văn Bệnh Nhân" />
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Giới Tính</label>
+                            <select id="gender">
+                                <option>Nam</option>
+                                <option>Nữ</option>
+                                <option>Khác</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" value="patient@example.com" />
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Điện Thoại</label>
+                            <input type="tel" id="phone" value="+84 123 456 789" />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dob">Ngày Sinh</label>
+                            <input type="date" id="dob" value="1990-05-15" />
+                        </div>
+                        <div class="form-group">
+                            <label for="idcard">Số CMND/CCCD</label>
+                            <input type="text" id="idcard" value="123456789" />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Địa Chỉ</label>
+                        <input type="text" id="address" value="123 Đường ABC, Quận XYZ, TP. Hồ Chí Minh" />
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-save" onclick="saveProfile()">
+                            <i class="fas fa-save"></i> Lưu Thay Đổi
+                        </button>
+                        <button type="button" class="btn-cancel">
+                            <i class="fas fa-times"></i> Hủy
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tab: Thông Tin Y Tế -->
+            <div id="medical" class="tab-content">
+                <h3 class="section-title">Thông Tin Y Tế</h3>
+                <div class="alert-info">
+                    <i class="fas fa-info-circle"></i> Những thông tin này được sử dụng để cung cấp chăm sóc y tế tốt hơn.
+                </div>
+
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bloodType">Nhóm Máu</label>
+                            <select id="bloodType">
+                                <option>O+</option>
+                                <option>O-</option>
+                                <option>A+</option>
+                                <option>A-</option>
+                                <option>B+</option>
+                                <option>B-</option>
+                                <option>AB+</option>
+                                <option>AB-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Chiều Cao (cm)</label>
+                            <input type="number" id="height" value="170" />
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weight">Cân Nặng (kg)</label>
+                            <input type="number" id="weight" value="65" />
+                        </div>
+                        <div class="form-group">
+                            <label for="bmi">Chỉ Số BMI</label>
+                            <input type="text" id="bmi" value="22.5" disabled />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="allergies">Dị Ứng (Nếu Có)</label>
+                        <textarea id="allergies" rows="3" placeholder="Ghi lại các chất bạn dị ứng...">Dị ứng penicillin</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="medicalHistory">Tiền Sử Bệnh</label>
+                        <textarea id="medicalHistory" rows="3" placeholder="Ghi lại các bệnh trước đây...">Tăng huyết áp nhẹ từ năm 2020</textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-save" onclick="saveProfile()">
+                            <i class="fas fa-save"></i> Lưu Thay Đổi
+                        </button>
+                        <button type="button" class="btn-cancel">
+                            <i class="fas fa-times"></i> Hủy
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Tab: Bảo Mật -->
+            <div id="security" class="tab-content">
+                <h3 class="section-title">Đổi Mật Khẩu</h3>
+
+                <form>
+                    <div class="form-group">
+                        <label for="currentPassword">Mật Khẩu Hiện Tại</label>
+                        <input type="password" id="currentPassword" placeholder="Nhập mật khẩu hiện tại" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword">Mật Khẩu Mới</label>
+                        <input type="password" id="newPassword" placeholder="Nhập mật khẩu mới" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Xác Nhận Mật Khẩu Mới</label>
+                        <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu mới" />
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn-save" onclick="changePassword()">
+                            <i class="fas fa-key"></i> Đổi Mật Khẩu
+                        </button>
+                        <button type="button" class="btn-cancel">
+                            <i class="fas fa-times"></i> Hủy
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function switchTab(tabName) {
+        // Ẩn tất cả tab
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+
+        // Xóa active từ tất cả nút tab
+        document.querySelectorAll('.profile-tab').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        // Hiển thị tab được chọn
+        document.getElementById(tabName).classList.add('active');
+        event.target.closest('.profile-tab').classList.add('active');
+    }
+
+    function saveProfile() {
+        alert('Lưu thay đổi thành công!');
+    }
+
+    function changePassword() {
+        const current = document.getElementById('currentPassword').value;
+        const newPass = document.getElementById('newPassword').value;
+        const confirm = document.getElementById('confirmPassword').value;
+
+        if (!current || !newPass || !confirm) {
+            alert('Vui lòng điền đầy đủ thông tin!');
+            return;
+        }
+
+        if (newPass !== confirm) {
+            alert('Mật khẩu xác nhận không khớp!');
+            return;
+        }
+
+        alert('Đổi mật khẩu thành công!');
+    }
+</script>
+</body>
+</html>

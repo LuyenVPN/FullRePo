@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duyệt Đơn Thuốc - Smart Healthcare</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #f5f7fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 4px 15px rgba(0,0,0,.1); }
+        .navbar-brand { font-weight: 700; font-size: 24px; color: white !important; }
+        .container-wrapper { padding: 40px 20px; max-width: 1400px; margin: 0 auto; }
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 40px; border-radius: 16px; margin-bottom: 24px;
+            display: flex; justify-content: space-between; align-items: center; gap: 16px;
+        }
+        .page-header h1 { font-size: 32px; font-weight: 800; margin: 0; }
+        .page-header p { margin: 6px 0 0; opacity: .9; }
+        .filter-section, .card-section {
+            background: white; border-radius: 16px; box-shadow: 0 8px 22px rgba(0,0,0,.08);
+            overflow: hidden; margin-bottom: 24px;
+        }
+        .filter-section { padding: 22px; }
+        .filter-row { display: grid; grid-template-columns: 1.2fr .8fr auto; gap: 12px; }
+        .filter-row input, .filter-row select {
+            border: 2px solid #e5e7eb; border-radius: 10px; padding: 10px 12px; outline: none;
+        }
+        .btn-filter {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; border: none; border-radius: 10px; padding: 10px 18px; font-weight: 700;
+        }
+        .card-title {
+            padding: 22px; font-weight: 800; font-size: 16px; border-bottom: 1px solid #eee;
+        }
+        .prescription-card {
+            padding: 22px; border-bottom: 1px solid #f0f0f0;
+        }
+        .prescription-card:last-child { border-bottom: none; }
+        .prescription-top {
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 12px;
+        }
+        .prescription-code { font-size: 18px; font-weight: 800; color: #333; }
+        .prescription-meta { color: #666; font-size: 13px; margin-top: 4px; }
+        .status-badge {
+            display: inline-block; padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+        }
+        .status-wait { background: #fff3cd; color: #856404; }
+        .status-dispensed { background: #d4edda; color: #155724; }
+        .status-rejected { background: #f8d7da; color: #721c24; }
+        .prescription-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px;
+        }
+        .mini-box {
+            background: #f8f9fa; border-radius: 12px; padding: 14px; border-left: 4px solid #667eea;
+        }
+        .mini-label { font-size: 11px; color: #666; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; }
+        .mini-value { font-size: 14px; color: #333; font-weight: 700; }
+        .actions { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-small {
+            border: none; border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 800;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-approve { background: #28a745; color: white; }
+        .btn-view { background: #2196F3; color: white; }
+        .btn-reject { background: #dc3545; color: white; }
+        .empty-state { text-align: center; padding: 48px 20px; color: #888; }
+        @media (max-width: 768px) {
+            .page-header { flex-direction: column; align-items: flex-start; }
+            .filter-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/"><i class="fas fa-hospital"></i> Smart Healthcare</a>
+        <a href="/admin/dashboard" class="btn btn-light">← Quay Lại</a>
+    </div>
+</nav>
+
+<div class="container-wrapper">
+    <div class="page-header">
+        <div>
+            <h1><i class="fas fa-file-prescription"></i> Duyệt Đơn Thuốc</h1>
+            <p>Quản lý đơn thuốc chờ phát, đã phát và từ chối</p>
+        </div>
+        <a href="/admin/statistics" class="btn btn-light"><i class="fas fa-chart-line"></i> Xem Thống Kê</a>
+    </div>
+
+    <div class="filter-section">
+        <div class="filter-row">
+            <input type="text" placeholder="Tìm theo mã đơn / tên bệnh án..." />
+            <select>
+                <option value="">-- Tất cả trạng thái --</option>
+                <option value="PENDING">Chờ phát</option>
+                <option value="DISPENSED">Đã phát</option>
+                <option value="CANCELLED">Từ chối</option>
+            </select>
+            <button class="btn-filter"><i class="fas fa-search"></i> Lọc</button>
+        </div>
+    </div>
+
+    <div class="card-section">
+        <div class="card-title"><i class="fas fa-list"></i> Danh Sách Đơn Thuốc</div>
+
+        <div th:if="${#lists.isEmpty(prescriptions)}" class="empty-state">
+            <i class="fas fa-prescription-bottle"></i>
+            <h4>Chưa có đơn thuốc nào</h4>
+            <p>Hiện tại chưa có đơn nào chờ duyệt.</p>
+        </div>
+
+        <div th:each="prescription : ${prescriptions}" class="prescription-card">
+            <div class="prescription-top">
+                <div>
+                    <div class="prescription-code" th:text="${'Đơn #' + prescription.id}">Đơn #1</div>
+                    <div class="prescription-meta">
+                        <span th:text="${prescription.medicalRecord != null && prescription.medicalRecord.appointment != null ? prescription.medicalRecord.appointment.appointmentCode : 'N/A'}">
+                            APPT-001
+                        </span>
+                        <span> · </span>
+                        <span th:text="${prescription.medicalRecord != null && prescription.medicalRecord.appointment != null && prescription.medicalRecord.appointment.patient != null ? prescription.medicalRecord.appointment.patient.username : 'N/A'}">
+                            patient
+                        </span>
+                        <span> · </span>
+                        <span th:text="${prescription.medicalRecord != null && prescription.medicalRecord.appointment != null && prescription.medicalRecord.appointment.doctor != null ? prescription.medicalRecord.appointment.doctor.username : 'N/A'}">
+                            doctor
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="status-badge status-wait" th:if="${prescription.status != null and prescription.status.name() == 'PENDING'}">
+                        Chờ phát
+                    </span>
+                    <span class="status-badge status-dispensed" th:if="${prescription.status != null and prescription.status.name() == 'DISPENSED'}">
+                        Đã phát
+                    </span>
+                    <span class="status-badge status-rejected" th:if="${prescription.status != null and prescription.status.name() == 'CANCELLED'}">
+                        Từ chối
+                    </span>
+                </div>
+            </div>
+
+            <div class="prescription-grid">
+                <div class="mini-box">
+                    <div class="mini-label">Chẩn đoán</div>
+                    <div class="mini-value" th:text="${prescription.medicalRecord != null ? prescription.medicalRecord.diagnosis : 'N/A'}">
+                        Chẩn đoán
+                    </div>
+                </div>
+                <div class="mini-box">
+                    <div class="mini-label">Triệu chứng</div>
+                    <div class="mini-value" th:text="${prescription.medicalRecord != null ? prescription.medicalRecord.symptoms : 'N/A'}">
+                        Triệu chứng
+                    </div>
+                </div>
+                <div class="mini-box">
+                    <div class="mini-label">Người phát thuốc</div>
+                    <div class="mini-value" th:text="${prescription.dispenserAdmin != null ? prescription.dispenserAdmin.username : 'Chưa phát'}">
+                        Chưa phát
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a th:href="@{'/admin/prescriptions/' + ${prescription.id} + '/details'}" class="btn-small btn-view">
+                    <i class="fas fa-eye"></i> Xem Chi Tiết
+                </a>
+                <a th:href="@{'/admin/prescriptions/' + ${prescription.id} + '/approve'}" class="btn-small btn-approve"
+                   onclick="return confirm('Xác nhận phát thuốc cho đơn này?')">
+                    <i class="fas fa-check"></i> Xác Nhận Phát Thuốc
+                </a>
+                <a th:href="@{'/admin/prescriptions/' + ${prescription.id} + '/reject'}" class="btn-small btn-reject"
+                   onclick="return confirm('Bạn có chắc muốn từ chối đơn này?')">
+                    <i class="fas fa-times"></i> Từ Chối
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

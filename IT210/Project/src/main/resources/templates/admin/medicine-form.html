@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${medicine.id == null ? 'Thêm Thuốc' : 'Cập Nhật Thuốc'} + ' - Smart Healthcare'">
+        Thuốc - Smart Healthcare
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #f5f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+            color: white !important;
+        }
+
+        .container-wrapper {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.18);
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            opacity: 0.92;
+            font-size: 16px;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-section {
+            margin-bottom: 26px;
+        }
+
+        .form-section h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: .2s ease;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.12);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 28px;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(102, 126, 234, 0.25);
+        }
+
+        .btn-cancel {
+            background: #e9ecef;
+            color: #333;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-cancel:hover {
+            background: #dde2e6;
+            color: #111;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            color: #334155;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .badge-mode {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            background: rgba(255,255,255,.18);
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row,
+            .button-group {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">
+            <i class="fas fa-hospital"></i> Smart Healthcare
+        </a>
+        <a href="/admin/medicines" class="btn btn-light">← Quay Lại</a>
+    </div>
+</nav>
+
+<div class="container-wrapper">
+    <div class="page-header">
+        <h1>
+            <i class="fas fa-pills"></i>
+            <span th:text="${medicine.id == null ? 'Thêm Thuốc Mới' : 'Cập Nhật Thuốc'}">Thêm Thuốc Mới</span>
+        </h1>
+        <p>Nhập đầy đủ thông tin thuốc trong danh mục hệ thống</p>
+        <div class="badge-mode" th:text="${medicine.id == null ? 'MODE: CREATE' : 'MODE: EDIT'}">MODE: CREATE</div>
+    </div>
+
+    <div class="form-container">
+        <div class="info-box">
+            <i class="fas fa-info-circle"></i>
+            <strong>Lưu ý:</strong> Các trường có dấu <span class="required">*</span> là bắt buộc.
+        </div>
+
+        <form th:object="${medicine}"
+              th:action="${medicine.id == null} ? @{/admin/medicines} : @{/admin/medicines/{id}(id=${medicine.id})}"
+              method="post">
+
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-section">
+                <h3><i class="fas fa-info-circle"></i> Thông Tin Cơ Bản</h3>
+
+                <div class="form-group">
+                    <label for="name">Tên Thuốc <span class="required">*</span></label>
+                    <input type="text" id="name" th:field="*{name}" placeholder="VD: Amoxicillin" required />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="code">Mã Thuốc <span class="required">*</span></label>
+                        <input type="text" id="code" th:field="*{code}" placeholder="VD: MED001" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="unit">Đơn Vị <span class="required">*</span></label>
+                        <select id="unit" th:field="*{unit}" required>
+                            <option value="">-- Chọn Đơn Vị --</option>
+                            <option value="Viên">Viên</option>
+                            <option value="Liều">Liều</option>
+                            <option value="Ống">Ống</option>
+                            <option value="Chai">Chai</option>
+                            <option value="Hộp">Hộp</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3><i class="fas fa-warehouse"></i> Tồn Kho & Giá</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="stock">Số Lượng Tồn Kho <span class="required">*</span></label>
+                        <input type="number" id="stock" th:field="*{stock}" min="0" placeholder="VD: 100" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Giá (VND) <span class="required">*</span></label>
+                        <input type="number" id="price" th:field="*{price}" min="0" step="0.01" placeholder="VD: 15000" required />
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3><i class="fas fa-clipboard-list"></i> Ghi Chú</h3>
+                <div class="form-group">
+                    <label for="notes">Mô Tả</label>
+                    <textarea id="notes" rows="4" placeholder="Mô tả thêm về thuốc..."></textarea>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save"></i>
+                    <span th:text="${medicine.id == null ? 'Lưu Thuốc' : 'Cập Nhật'}">Lưu Thuốc</span>
+                </button>
+                <a href="/admin/medicines" class="btn-cancel">
+                    <i class="fas fa-times"></i> Hủy
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Flash Sale</title>
+</head>
+<body>
+
+<h2>Flash Sale iPhone 15</h2>
+
+<form action="/buy" method="post">
+    <input type="hidden" name="productId" th:value="${productId}"/>
+
+    <label>Số lượng:</label>
+    <input type="" name="quantity" value="1" min="1"><br><br>
+
+    <button type="submit">Mua ngay</button>
+</form>
+
+<br>
+
+<form action="/multi-buy" method="post">
+    <button type="submit"> Test 10 người mua cùng lúc</button>
+</form>
+
+</body>
+</html>
